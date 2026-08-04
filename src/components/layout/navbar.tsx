@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const NAV_LINKS = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Products", href: "#products" },
-  { name: "Clients", href: "#clients" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Products", href: "/products" },
+  { name: "Clients", href: "/clients" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
@@ -38,19 +38,14 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 z-50 magnetic group">
-          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white font-bold text-xl overflow-hidden relative">
-            <span className="relative z-10 group-hover:scale-110 transition-transform duration-300">SD</span>
-            <div className="absolute inset-0 bg-gradient-to-tr from-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </div>
-          <span
-            className={`font-bold text-xl tracking-tight transition-colors ${
-              isScrolled ? "text-slate-900 dark:text-white" : "text-slate-900 dark:text-white"
-            }`}
-          >
-            Siddhivinayak
-          </span>
-        </Link>
+          <Link href="/" className="flex items-center gap-2 group">
+            <div className="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:shadow-primary/50 transition-all duration-300 group-hover:scale-105">
+              SD
+            </div>
+            <span className="text-xl font-bold text-slate-900 dark:text-white tracking-tight hidden sm:block">
+              SIDDHIVINAYAK DISTRIBUTORS
+            </span>
+          </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-1 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md px-2 py-1 rounded-full border border-slate-200/50 dark:border-slate-800/50 shadow-sm">
@@ -68,15 +63,17 @@ export function Navbar() {
         {/* CTA Button & Actions */}
         <div className="hidden md:flex items-center gap-4">
           <ThemeToggle />
-          <Button
-            className="rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-primary dark:hover:bg-accent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 magnetic group relative overflow-hidden"
-          >
-            <span className="relative z-10 flex items-center">
-              Request Quote
-              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </Button>
+          <a href="https://wa.me/919833754551" target="_blank" rel="noopener noreferrer">
+            <Button
+              className="rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-primary dark:hover:bg-accent transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-1 magnetic group relative overflow-hidden"
+            >
+              <span className="relative z-10 flex items-center">
+                Request Quote
+                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </Button>
+          </a>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -123,13 +120,14 @@ export function Navbar() {
               transition={{ delay: 0.7, duration: 0.4 }}
               className="mt-8"
             >
-              <Button
-                size="lg"
-                className="w-full rounded-full bg-primary text-white h-14 text-lg"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Request Quote
-              </Button>
+              <a href="https://wa.me/919833754551" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)}>
+                <Button
+                  size="lg"
+                  className="w-full rounded-full bg-primary text-white h-14 text-lg"
+                >
+                  Request Quote
+                </Button>
+              </a>
             </motion.div>
           </motion.div>
         )}

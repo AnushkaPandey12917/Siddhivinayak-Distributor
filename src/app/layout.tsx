@@ -3,6 +3,8 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -21,11 +23,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${poppins.variable} font-sans h-full antialiased`}>
-      <body className="min-h-full flex flex-col transition-colors duration-300">
+    <html lang="en" suppressHydrationWarning className={`${poppins.variable} font-sans antialiased`}>
+      <body className="min-h-screen flex flex-col transition-colors duration-300">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <SmoothScroll>
-            {children}
+            <Navbar />
+            <main className="flex-grow">
+              {children}
+            </main>
+            <Footer />
           </SmoothScroll>
         </ThemeProvider>
       </body>

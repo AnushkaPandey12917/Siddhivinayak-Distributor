@@ -6,11 +6,10 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
 
 const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Products", href: "#products" },
-  { name: "Clients", href: "#clients" },
-  { name: "Testimonials", href: "#testimonials" },
-  { name: "Contact", href: "#contact" },
+  { name: "About", href: "/about" },
+  { name: "Products", href: "/products" },
+  { name: "Clients", href: "/clients" },
+  { name: "Contact", href: "/contact" },
 ];
 
 const legalLinks = [

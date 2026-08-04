@@ -17,7 +17,7 @@ export function HeroSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
   // Split text for character animation
-  const title = "Premium Housekeeping & Cleaning Supplies";
+  const title = "SIDDHIVINAYAK DISTRIBUTORS";
   
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -78,7 +78,7 @@ export function HeroSection() {
             >
               {title.split(" ").map((word, i) => (
                 <span key={i} className="inline-block mr-3 mb-2">
-                  {word === "&" || word === "Housekeeping" || word === "Cleaning" ? (
+                  {word === "DISTRIBUTORS" ? (
                     <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
                       {word.split("").map((char, j) => (
                         <motion.span key={j} variants={letterVariants} className="inline-block">{char}</motion.span>
@@ -97,10 +97,9 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.8 }}
-              className="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed font-light"
+              className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed font-light"
             >
-              We provide world-class cleaning materials and equipment for B2B enterprises. 
-              Elevate your workspace hygiene with our top-tier products.
+              Super Stockist of Housekeeping Cleaning Materials Suppliers
             </motion.p>
             
             <motion.div 

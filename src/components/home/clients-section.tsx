@@ -1,15 +1,31 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 const CLIENTS = [
-  "Acme Corp", "TechNova", "Global Industries", "Stellar Solutions", "Prime Logistics",
-  "Apex Manufacturing", "Nexus Health", "Quantum Retail", "Elevate Hospitality", "Pinnacle Ed"
+  "Vetoquinol India Animal Health Pvt. Ltd.",
+  "SMA Solar India Pvt. Ltd.",
+  "Shree Total Solutions",
+  "BVC Group Pvt. Ltd.",
+  "Suyog Industries Estate",
+  "Unique Enterprises",
+  "GE Health India",
+  "Hind Rajasthan Co-op Commercial Premises",
+  "New Satara Co-op Society",
+  "Gangawadi Co-op Society",
+  "Dhaval Colour Chem Pvt. Ltd.",
+  "Navneet Publication Pvt. Ltd.",
+  "Navjivan Distributors Pvt. Ltd.",
+  "Play Health & Fitness Center",
+  "Rambha Tower Co-op Hsg. Society"
 ];
 
 export function ClientsSection() {
   return (
-    <section id="clients" className="py-24 bg-white dark:bg-slate-950 overflow-hidden relative">
+    <section className="py-24 bg-white dark:bg-slate-950 overflow-hidden relative">
       <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02] dark:opacity-[0.04]" />
       
       <div className="container mx-auto px-4 md:px-6 relative z-10 mb-12">
@@ -25,7 +41,7 @@ export function ClientsSection() {
         </motion.div>
       </div>
 
-      <div className="relative flex overflow-x-hidden group">
+      <div className="relative flex overflow-x-hidden group mb-12">
         {/* Left/Right Fade Masks */}
         <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-32 bg-gradient-to-r from-white dark:from-slate-950 to-transparent" />
         <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-32 bg-gradient-to-l from-white dark:from-slate-950 to-transparent" />
@@ -43,6 +59,15 @@ export function ClientsSection() {
             </div>
           ))}
         </div>
+      </div>
+      
+      <div className="flex justify-center relative z-10">
+        <Link href="/clients">
+          <Button variant="outline" className="rounded-full border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all duration-300 h-12 px-8 text-base shadow-sm hover:shadow-md">
+            View All Clients
+            <ArrowRight className="ml-2 w-4 h-4" />
+          </Button>
+        </Link>
       </div>
     </section>
   );
