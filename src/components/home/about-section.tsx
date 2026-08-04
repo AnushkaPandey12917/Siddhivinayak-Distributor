@@ -23,7 +23,7 @@ export function AboutSection() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200 mb-6 border border-slate-200 dark:border-slate-800"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200 mb-6 border border-slate-200 dark:border-slate-800 mx-auto md:mx-0"
             >
               <Sparkles size={14} className="text-accent" />
               <span className="text-xs font-bold tracking-widest uppercase">Company Introduction</span>
@@ -33,7 +33,7 @@ export function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight leading-tight"
+              className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight leading-tight text-center md:text-left"
             >
               Redefining Standards in <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Workspace Hygiene</span>
@@ -43,7 +43,7 @@ export function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="text-slate-600 dark:text-slate-400 text-lg md:text-xl font-light leading-relaxed mb-8"
+              className="text-slate-600 dark:text-slate-400 text-lg md:text-xl font-light leading-relaxed mb-8 text-center md:text-left"
             >
               Since 2010, we've partnered with over 500 enterprises to deliver uncompromising quality in cleaning and housekeeping supplies.
             </motion.p>
@@ -53,6 +53,7 @@ export function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
+              className="flex justify-center md:justify-start"
             >
               <Link href="/about">
                 <Button className="rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-primary dark:hover:bg-accent transition-all duration-300 shadow-md h-12 px-8 text-base">

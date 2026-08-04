@@ -59,7 +59,7 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           
           {/* Text Content */}
-          <div className="flex flex-col gap-6 max-w-2xl">
+          <div className="flex flex-col items-center md:items-start text-center md:text-left gap-6 max-w-2xl px-2 sm:px-4 md:px-0 mx-auto md:mx-0 w-full overflow-hidden">
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -74,7 +74,7 @@ export function HeroSection() {
               variants={containerVariants}
               initial="hidden"
               animate="visible"
-              className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] text-slate-900 dark:text-white tracking-tight"
+              className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] text-slate-900 dark:text-white tracking-tight break-words sm:break-normal whitespace-normal max-w-full"
             >
               {title.split(" ").map((word, i) => (
                 <span key={i} className="inline-block mr-3 mb-2">
@@ -97,7 +97,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.8 }}
-              className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed font-light"
+              className="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed font-light break-words"
             >
               Super Stockist of Housekeeping Cleaning Materials Suppliers
             </motion.p>
@@ -106,13 +106,13 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1, duration: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4 mt-6"
+              className="flex flex-col sm:flex-row gap-4 mt-6 w-full sm:w-auto items-center justify-center md:justify-start"
             >
-              <Button size="lg" className="rounded-full h-14 px-8 text-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-primary dark:hover:bg-accent transition-all shadow-xl hover:shadow-primary/25 magnetic group">
+              <Button size="lg" className="w-full sm:w-auto rounded-full h-14 px-8 text-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-primary dark:hover:bg-accent transition-all shadow-xl hover:shadow-primary/25 magnetic group">
                 Explore Products
                 <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button size="lg" variant="outline" className="rounded-full h-14 px-8 text-lg border-2 border-slate-200 dark:border-slate-800 hover:border-primary dark:hover:border-accent hover:text-primary transition-all bg-white/50 dark:bg-slate-900/50 backdrop-blur-md magnetic text-slate-900 dark:text-white">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto rounded-full h-14 px-8 text-lg border-2 border-slate-200 dark:border-slate-800 hover:border-primary dark:hover:border-accent hover:text-primary transition-all bg-white/50 dark:bg-slate-900/50 backdrop-blur-md magnetic text-slate-900 dark:text-white">
                 Contact Us
               </Button>
             </motion.div>
@@ -121,7 +121,7 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.2, duration: 1 }}
-              className="flex items-center gap-6 mt-8 text-sm text-slate-500 dark:text-slate-400 font-medium"
+              className="flex items-center justify-center md:justify-start gap-3 sm:gap-6 mt-8 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium flex-wrap"
             >
               <div className="flex items-center gap-2">
                 <ShieldCheck className="text-green-500" size={20} />

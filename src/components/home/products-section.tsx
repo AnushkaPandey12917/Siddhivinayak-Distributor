@@ -18,13 +18,13 @@ export function ProductsSection() {
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-          <div className="max-w-2xl">
+        <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-16 gap-8">
+          <div className="max-w-2xl text-center md:text-left flex flex-col items-center md:items-start">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 mb-6 border border-slate-200 dark:border-slate-700 shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 mb-6 border border-slate-200 dark:border-slate-700 shadow-sm mx-auto md:mx-0"
             >
               <Package size={14} className="text-primary" />
               <span className="text-xs font-bold tracking-widest uppercase">Featured Products</span>
