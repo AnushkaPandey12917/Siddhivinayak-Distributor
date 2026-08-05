@@ -2,7 +2,7 @@ const Testimonial = require('../models/Testimonial');
 
 exports.getTestimonials = async (req, res, next) => {
   try {
-    const testimonials = await Testimonial.find({ status: 'active' }).sort({ orderIndex: 1, createdAt: -1 });
+    const testimonials = await Testimonial.find({});
     res.json({ success: true, count: testimonials.length, testimonials });
   } catch (error) {
     next(error);

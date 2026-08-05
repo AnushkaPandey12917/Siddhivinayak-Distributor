@@ -6,18 +6,13 @@ exports.createContactMessage = async (req, res, next) => {
     const { name, email, phone, subject, message } = req.body;
     const contactMsg = await ContactMessage.create({ name, email, phone, subject, message });
 
-    await sendEmail({
-      to: process.env.ADMIN_NOTIFICATION_EMAIL || 'siddhivinayak77d@gmail.com',
-      subject: `📩 New Contact Form Message from ${name}`,
-      html: `
-        <h3>Contact Message Received</h3>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone || 'N/A'}</p>
-        <p><strong>Subject:</strong> ${subject || 'N/A'}</p>
-        <p><strong>Message:</strong> ${message}</p>
-      `,
-    });
+    try {
+      await sendEmail({
+        to: process.env.ADMIN_NOTIFICATION_EMAIL || 'siddhivinayak77d@gmail.com',
+        subject: `New Contact Form Message from ${name}`,
+        html: `<h3>Contact Message Received</h3><p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Message:</strong> ${message}</p>`,
+      });
+    } catch (_) {}
 
     res.status(201).json({
       success: true,
@@ -31,8 +26,9 @@ exports.createContactMessage = async (req, res, next) => {
 
 exports.getContactMessages = async (req, res, next) => {
   try {
-    const messages = await ContactMessage.find().sort({ createdAt: -1 });
-    res.json({ success: true, count: messages.length, messages });
+    const allMessages = await ContactMessage.find({});
+    allMessages.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    res.json({ success: true, count: allMessages.length, messages: allMessages });
   } catch (error) {
     next(error);
   }
@@ -40,8 +36,8 @@ exports.getContactMessages = async (req, res, next) => {
 
 exports.updateContactStatus = async (req, res, next) => {
   try {
-    const message = await ContactMessage.findByIdAndUpdate(req.params.id, { status: req.body.status }, { new: true });
-    res.json({ success: true, message });
+    const msg = await ContactMessage.findByIdAndUpdate(req.params.id, { status: req.body.status }, { new: true });
+    res.json({ success: true, message: msg });
   } catch (error) {
     next(error);
   }

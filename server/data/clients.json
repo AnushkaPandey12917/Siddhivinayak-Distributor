@@ -1,0 +1,130 @@
+{
+  "records": [
+    {
+      "name": "Vetoquinol India Animal Health Pvt Ltd",
+      "location": "Hiranandani",
+      "_id": "cf916db4-a2d0-4831-b30c-23a5a5fd7f13",
+      "createdAt": "2026-08-05T11:51:26.639Z",
+      "updatedAt": "2026-08-05T11:52:33.036Z"
+    },
+    {
+      "name": "SMA Solar India Pvt Ltd",
+      "location": "Hiranandani",
+      "_id": "1ca55988-9dc1-4cc3-a935-3b9be1dfade9",
+      "createdAt": "2026-08-05T11:51:26.639Z",
+      "updatedAt": "2026-08-05T11:52:33.037Z"
+    },
+    {
+      "name": "Shree Total Solutions",
+      "location": "Vikhroli",
+      "_id": "00cc62b2-1453-4a4f-8997-206e7f285df9",
+      "createdAt": "2026-08-05T11:51:26.640Z",
+      "updatedAt": "2026-08-05T11:52:33.037Z"
+    },
+    {
+      "name": "BVC Group Pvt Ltd",
+      "location": "Andheri",
+      "_id": "90e773f4-a863-4cca-ba0d-8b82c1e2bec7",
+      "createdAt": "2026-08-05T11:51:26.643Z",
+      "updatedAt": "2026-08-05T11:52:33.037Z"
+    },
+    {
+      "name": "Suyog Industries Estate",
+      "location": "Vikhroli (W)",
+      "_id": "fa4bb951-67e0-466d-bf04-11f96505c5d9",
+      "createdAt": "2026-08-05T11:51:26.644Z",
+      "updatedAt": "2026-08-05T11:52:33.038Z"
+    },
+    {
+      "name": "Unique Enterprises",
+      "location": "Vikhroli (W)",
+      "_id": "4154f032-cc88-4d54-8b20-4f43d6c65711",
+      "createdAt": "2026-08-05T11:51:26.644Z",
+      "updatedAt": "2026-08-05T11:52:33.038Z"
+    },
+    {
+      "name": "GE Health India",
+      "location": "Vikhroli",
+      "_id": "5ab0be43-7677-450b-9e3f-798d375aa582",
+      "createdAt": "2026-08-05T11:51:26.644Z",
+      "updatedAt": "2026-08-05T11:52:33.038Z"
+    },
+    {
+      "name": "Hind Rajasthan Co-op Commercial Premises",
+      "location": "Dadar (E)",
+      "_id": "95150eb3-b0e2-4cd9-a083-6f2f29ae071f",
+      "createdAt": "2026-08-05T11:51:26.645Z",
+      "updatedAt": "2026-08-05T11:52:33.039Z"
+    },
+    {
+      "name": "New Satara Co-op Society",
+      "location": "Ghatkopar (W)",
+      "_id": "879011ba-5a2f-4f19-8046-fd8d161f5b3e",
+      "createdAt": "2026-08-05T11:51:26.645Z",
+      "updatedAt": "2026-08-05T11:52:33.039Z"
+    },
+    {
+      "name": "Gangawadi Co-op Society",
+      "location": "Ghatkopar (W)",
+      "_id": "af6f9f94-96e4-442f-8b3c-07d1f51598a3",
+      "createdAt": "2026-08-05T11:51:26.645Z",
+      "updatedAt": "2026-08-05T11:52:33.039Z"
+    },
+    {
+      "name": "Dhaval Colour Chem Pvt Ltd",
+      "location": "Andheri (E)",
+      "_id": "686ae9e2-baa3-4d43-b6ff-4d2bdda47ee7",
+      "createdAt": "2026-08-05T11:51:26.646Z",
+      "updatedAt": "2026-08-05T11:52:33.040Z"
+    },
+    {
+      "name": "Navneet Publication Pvt Ltd",
+      "location": "Andheri (E)",
+      "_id": "7795a390-0ce3-4abc-b299-62c3bb818d7e",
+      "createdAt": "2026-08-05T11:51:26.646Z",
+      "updatedAt": "2026-08-05T11:52:33.040Z"
+    },
+    {
+      "name": "Navjivan Distributors Pvt Ltd",
+      "location": "Andheri (E)",
+      "_id": "737227c7-10c1-4c78-a091-1d57d4cc0091",
+      "createdAt": "2026-08-05T11:51:26.646Z",
+      "updatedAt": "2026-08-05T11:52:33.040Z"
+    },
+    {
+      "name": "Play Health & Fitness Center",
+      "location": "Bandra (W)",
+      "_id": "117008ea-2093-4bd4-a8f3-77479ca1786c",
+      "createdAt": "2026-08-05T11:51:26.647Z",
+      "updatedAt": "2026-08-05T11:52:33.041Z"
+    },
+    {
+      "name": "Rambha Tower Co-op Hsg Society",
+      "location": "Ghatkopar (W)",
+      "_id": "d6be6d3a-3fe0-4ce0-a568-425580abf7a6",
+      "createdAt": "2026-08-05T11:51:26.647Z",
+      "updatedAt": "2026-08-05T11:52:33.041Z"
+    },
+    {
+      "name": "Taj Lands End Hotel",
+      "location": "Bandra (W)",
+      "_id": "22be4d1c-442b-41b1-92b0-e1dc3dae5c9f",
+      "createdAt": "2026-08-05T11:51:26.647Z",
+      "updatedAt": "2026-08-05T11:52:33.041Z"
+    },
+    {
+      "name": "Kohinoor Business Park",
+      "location": "Kurla (W)",
+      "_id": "b4c50e01-1ca4-4361-85e0-cb2769a4db00",
+      "createdAt": "2026-08-05T11:51:26.647Z",
+      "updatedAt": "2026-08-05T11:52:33.042Z"
+    },
+    {
+      "name": "L&T Technology Services",
+      "location": "Powai",
+      "_id": "cd7c8eb1-e82b-45d0-a3db-d22801272c1e",
+      "createdAt": "2026-08-05T11:51:26.648Z",
+      "updatedAt": "2026-08-05T11:52:33.042Z"
+    }
+  ]
+}

@@ -7,27 +7,36 @@ const ActivityLog = require('../models/ActivityLog');
 
 exports.getDashboardStats = async (req, res, next) => {
   try {
-    const totalProducts = await Product.countDocuments();
-    const totalCategories = await Category.countDocuments();
-    const totalEnquiries = await Enquiry.countDocuments();
-    const pendingEnquiries = await Enquiry.countDocuments({ status: 'Pending' });
-    const totalClients = await Client.countDocuments();
-    const totalMessages = await ContactMessage.countDocuments();
-
-    const latestEnquiries = await Enquiry.find().sort({ createdAt: -1 }).limit(5);
-    const latestProducts = await Product.find().sort({ createdAt: -1 }).limit(5);
-    const recentLogs = await ActivityLog.find().sort({ createdAt: -1 }).limit(10);
-
-    // Monthly enquiries breakdown for dashboard charts
-    const monthlyStats = await Enquiry.aggregate([
-      {
-        $group: {
-          _id: { $month: '$createdAt' },
-          count: { $sum: 1 },
-        },
-      },
-      { $sort: { _id: 1 } },
+    const [totalProducts, totalCategories, totalClients, totalMessages] = await Promise.all([
+      Product.countDocuments(),
+      Category.countDocuments(),
+      Client.countDocuments(),
+      ContactMessage.countDocuments(),
     ]);
+
+    const allEnquiries = await Enquiry.find({});
+    const totalEnquiries = allEnquiries.length;
+    const pendingEnquiries = allEnquiries.filter(e => e.status === 'Pending').length;
+
+    const latestEnquiriesAll = await Enquiry.find({});
+    latestEnquiriesAll.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    const latestEnquiries = latestEnquiriesAll.slice(0, 5);
+
+    const latestProductsAll = await Product.find({});
+    latestProductsAll.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    const latestProducts = latestProductsAll.slice(0, 5);
+
+    const allLogs = await ActivityLog.find({});
+    allLogs.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    const recentLogs = allLogs.slice(0, 10);
+
+    // Simple monthly stats from data
+    const monthlyMap = {};
+    for (const enq of allEnquiries) {
+      const month = new Date(enq.createdAt).getMonth() + 1;
+      monthlyMap[month] = (monthlyMap[month] || 0) + 1;
+    }
+    const monthlyStats = Object.entries(monthlyMap).map(([month, count]) => ({ _id: Number(month), count }));
 
     res.json({
       success: true,
@@ -51,7 +60,9 @@ exports.getDashboardStats = async (req, res, next) => {
 
 exports.getActivityLogs = async (req, res, next) => {
   try {
-    const logs = await ActivityLog.find().sort({ createdAt: -1 }).limit(100);
+    const allLogs = await ActivityLog.find({});
+    allLogs.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    const logs = allLogs.slice(0, 100);
     res.json({ success: true, count: logs.length, logs });
   } catch (error) {
     next(error);

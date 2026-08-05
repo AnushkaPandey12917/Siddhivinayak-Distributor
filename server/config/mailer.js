@@ -1,8 +1,13 @@
 const nodemailer = require('nodemailer');
 
-const createTransporter = () => {
-  if (process.env.SMTP_USER && process.env.SMTP_PASS && process.env.SMTP_PASS !== 'your_app_password') {
-    return nodemailer.createTransport({
+let transporter = null;
+
+const getTransporter = () => {
+  if (!transporter) {
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      return null; // Email not configured
+    }
+    transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || 'smtp.gmail.com',
       port: Number(process.env.SMTP_PORT) || 587,
       secure: false,
@@ -12,31 +17,30 @@ const createTransporter = () => {
       },
     });
   }
-  
-  // Console fallback transporter if SMTP credentials are missing
-  return {
-    sendMail: async (options) => {
-      console.log(`[Mail Sent Simulated] To: ${options.to} | Subject: ${options.subject}`);
-      return { messageId: 'simulated-msg-id-12345' };
-    }
-  };
+  return transporter;
 };
 
-const sendEmail = async (options) => {
+const sendEmail = async ({ to, subject, html, text }) => {
+  const t = getTransporter();
+  if (!t) {
+    console.log(`[Email]: Skipped (SMTP not configured). To: ${to} | Subject: ${subject}`);
+    return { skipped: true };
+  }
+
+  const mailOptions = {
+    from: process.env.EMAIL_FROM || `"Siddhivinayak Distributors" <${process.env.SMTP_USER}>`,
+    to,
+    subject,
+    html: html || text,
+  };
+
   try {
-    const transporter = createTransporter();
-    const mailOptions = {
-      from: process.env.EMAIL_FROM || '"Siddhivinayak Distributors" <siddhivinayak77d@gmail.com>',
-      to: options.to,
-      subject: options.subject,
-      html: options.html || options.text,
-    };
-    const info = await transporter.sendMail(mailOptions);
-    console.log(`[Email Dispatched]: ${info.messageId || 'Success'}`);
+    const info = await t.sendMail(mailOptions);
+    console.log(`[Email]: Sent to ${to} | MessageId: ${info.messageId}`);
     return info;
-  } catch (error) {
-    console.error(`[Email Dispatch Error]: ${error.message}`);
-    return null;
+  } catch (err) {
+    console.warn(`[Email Error]: ${err.message}`);
+    return { error: err.message };
   }
 };
 

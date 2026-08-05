@@ -1,11 +1,10 @@
 const Product = require('../models/Product');
 const { logActivity } = require('../utils/logger');
-const cloudinary = require('../config/cloudinary');
 
 exports.getProducts = async (req, res, next) => {
   try {
     const { category, search, featured, popular, page = 1, limit = 50, sort } = req.query;
-    let query = { status: 'active' };
+    let query = {};
 
     if (category && category !== 'All') {
       query.category = category;
@@ -24,22 +23,22 @@ exports.getProducts = async (req, res, next) => {
         { name: { $regex: search, $options: 'i' } },
         { description: { $regex: search, $options: 'i' } },
         { category: { $regex: search, $options: 'i' } },
-        { brand: { $regex: search, $options: 'i' } },
       ];
     }
 
-    const total = await Product.countDocuments(query);
-    const products = await Product.find(query)
-      .sort(sort === 'price-asc' ? { mrp: 1 } : sort === 'price-desc' ? { mrp: -1 } : { createdAt: -1 })
-      .skip((page - 1) * limit)
-      .limit(Number(limit));
+    const allProducts = await Product.find(query);
+    const total = allProducts.length;
+
+    // Manual pagination
+    const skip = (Number(page) - 1) * Number(limit);
+    const products = allProducts.slice(skip, skip + Number(limit));
 
     res.json({
       success: true,
       count: products.length,
       total,
       page: Number(page),
-      pages: Math.ceil(total / limit),
+      pages: Math.ceil(total / Number(limit)),
       products,
     });
   } catch (error) {
@@ -101,10 +100,7 @@ exports.updateProduct = async (req, res, next) => {
       updateData.images = [...(product.images || []), ...newImages];
     }
 
-    product = await Product.findByIdAndUpdate(req.params.id, updateData, {
-      new: true,
-      runValidators: true,
-    });
+    product = await Product.findByIdAndUpdate(req.params.id, updateData, { new: true });
 
     if (req.user) {
       await logActivity('Update Product', req.user._id, req.user.name, req.ip, `Updated product ${product.name}`);
@@ -118,12 +114,10 @@ exports.updateProduct = async (req, res, next) => {
 
 exports.deleteProduct = async (req, res, next) => {
   try {
-    const product = await Product.findById(req.params.id);
+    const product = await Product.findByIdAndDelete(req.params.id);
     if (!product) {
       return res.status(404).json({ success: false, message: 'Product not found' });
     }
-
-    await product.deleteOne();
     if (req.user) {
       await logActivity('Delete Product', req.user._id, req.user.name, req.ip, `Deleted product ${product.name}`);
     }

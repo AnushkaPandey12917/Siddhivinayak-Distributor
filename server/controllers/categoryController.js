@@ -2,7 +2,7 @@ const Category = require('../models/Category');
 
 exports.getCategories = async (req, res, next) => {
   try {
-    const categories = await Category.find({ status: 'active' }).sort({ name: 1 });
+    const categories = await Category.find({});
     res.json({ success: true, count: categories.length, categories });
   } catch (error) {
     next(error);

@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "name": "Rajesh Kumar",
+      "company": "Taj Hotels Group",
+      "content": "Siddhivinayak Distributors has been our primary supplier for the last 5 years. Quality of housekeeping materials is unmatched and delivery is always on time.",
+      "rating": 5,
+      "avatar": "R",
+      "_id": "d8f05f34-94aa-4f7b-bf14-3bb14afe8f03",
+      "createdAt": "2026-08-05T11:51:26.648Z",
+      "updatedAt": "2026-08-05T11:52:33.043Z"
+    },
+    {
+      "name": "Priya Sharma",
+      "company": "Apollo Hospitals",
+      "content": "In the healthcare sector, hygiene is non-negotiable. We trust their premium cleaning chemicals and PPE kits implicitly. Exceptional service and top-tier products.",
+      "rating": 5,
+      "avatar": "P",
+      "_id": "96759cab-a83a-439a-b346-631c853f22bf",
+      "createdAt": "2026-08-05T11:51:26.649Z",
+      "updatedAt": "2026-08-05T11:52:33.044Z"
+    },
+    {
+      "name": "Amit Patel",
+      "company": "Reliance Corporate Park",
+      "content": "Managing a huge facility requires reliable partners. Machinery and bulk supplies from them are highly durable and cost-effective. Highly recommended.",
+      "rating": 5,
+      "avatar": "A",
+      "_id": "df8d866a-bea0-475b-a7e4-b119cbcec475",
+      "createdAt": "2026-08-05T11:51:26.649Z",
+      "updatedAt": "2026-08-05T11:52:33.044Z"
+    },
+    {
+      "name": "Sneha Desai",
+      "company": "TechPark Solutions",
+      "content": "Their eco-friendly range of products has helped us achieve our sustainability goals. The team is very responsive and always ready to help.",
+      "rating": 5,
+      "avatar": "S",
+      "_id": "7b98f29d-8e4f-4030-b876-6e14c62190e4",
+      "createdAt": "2026-08-05T11:51:26.649Z",
+      "updatedAt": "2026-08-05T11:52:33.045Z"
+    }
+  ]
+}

@@ -3,15 +3,12 @@ const Client = require('../models/Client');
 exports.getClients = async (req, res, next) => {
   try {
     const { search } = req.query;
-    let query = { status: 'active' };
+    let allClients = await Client.find({});
     if (search) {
-      query.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { location: { $regex: search, $options: 'i' } },
-      ];
+      const rx = new RegExp(search, 'i');
+      allClients = allClients.filter(c => rx.test(c.name) || rx.test(c.location));
     }
-    const clients = await Client.find(query).sort({ orderIndex: 1, createdAt: -1 });
-    res.json({ success: true, count: clients.length, clients });
+    res.json({ success: true, count: allClients.length, clients: allClients });
   } catch (error) {
     next(error);
   }

@@ -1,5 +1,5 @@
-const User = require('../models/User');
 const { verifyAccessToken } = require('../utils/jwt');
+const db = require('../config/db');
 
 const protect = async (req, res, next) => {
   let token;
@@ -15,10 +15,13 @@ const protect = async (req, res, next) => {
 
   try {
     const decoded = verifyAccessToken(token);
-    req.user = await User.findById(decoded.id).select('-password');
-    if (!req.user || !req.user.isActive) {
+    const user = await db.User.findById(decoded.id);
+    if (!user || !user.isActive) {
       return res.status(401).json({ success: false, message: 'User account not found or disabled.' });
     }
+    // Attach user to request (without password)
+    const { password, ...userWithoutPassword } = user;
+    req.user = userWithoutPassword;
     next();
   } catch (error) {
     return res.status(401).json({ success: false, message: 'Invalid or expired authentication token.' });
@@ -27,10 +30,10 @@ const protect = async (req, res, next) => {
 
 const authorize = (...roles) => {
   return (req, res, next) => {
-    if (!roles.includes(req.user.role)) {
+    if (!req.user || !roles.includes(req.user.role)) {
       return res.status(403).json({
         success: false,
-        message: `User role '${req.user.role}' is not authorized to access this resource.`,
+        message: `Role not authorized to access this resource.`,
       });
     }
     next();

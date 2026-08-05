@@ -1,0 +1,15 @@
+{
+  "records": [
+    {
+      "name": "Admin",
+      "email": "admin@siddhivinayak.com",
+      "password": "$2a$10$TmwbZbXf8a88.Qh3nND2g.0RF..Sqs1i2.ambUWoh8l57xyM8SZg.",
+      "role": "admin",
+      "isActive": true,
+      "_id": "7033f9af-a70b-4934-aace-bc17cbb2f62d",
+      "createdAt": "2026-08-05T11:51:26.521Z",
+      "updatedAt": "2026-08-05T11:53:37.096Z",
+      "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjcwMzNmOWFmLWE3MGItNDkzNC1hYWNlLWJjMTdjYmIyZjYyZCIsImlhdCI6MTc4NTkzMDgxNywiZXhwIjoxNzg2NTM1NjE3fQ.FsRgAPO0609k6H2q7SEmQctqk9v-7lw9DPWaNCZiEAg"
+    }
+  ]
+}

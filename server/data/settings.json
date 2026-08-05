@@ -1,0 +1,48 @@
+{
+  "records": [
+    {
+      "name": "Siddhivinayak Distributors",
+      "established": "September 2010",
+      "type": "Proprietor Firm",
+      "description": "Supplier of Housekeeping Cleaning Materials for Residential & Commercial Premises across Mumbai.",
+      "leadership": [
+        {
+          "name": "Mrs. Pushpa D. More",
+          "role": "Proprietor"
+        },
+        {
+          "name": "Mr. Dyaneshwar More",
+          "role": "Management"
+        }
+      ],
+      "experience": "15+ Years",
+      "address": "Shree Laxmi Stores, Ganesh Chowk, Golibar Cross Road, Altaf Nagar, Ghatkopar (West), Mumbai – 400086",
+      "phones": [
+        "+91 98337 54551",
+        "+91 98213 66797"
+      ],
+      "email": "siddhivinayak77d@gmail.com",
+      "stats": [
+        {
+          "label": "Years Experience",
+          "value": "15+"
+        },
+        {
+          "label": "Happy Clients",
+          "value": "150+"
+        },
+        {
+          "label": "Products",
+          "value": "500+"
+        },
+        {
+          "label": "Cities Served",
+          "value": "10+"
+        }
+      ],
+      "_id": "2e0f62f0-b87f-4a88-aa46-752057609cf0",
+      "createdAt": "2026-08-05T11:51:26.650Z",
+      "updatedAt": "2026-08-05T11:51:26.650Z"
+    }
+  ]
+}

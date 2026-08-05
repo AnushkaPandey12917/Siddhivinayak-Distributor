@@ -1,0 +1,14 @@
+{
+  "records": [
+    {
+      "action": "Admin Login",
+      "user": "7033f9af-a70b-4934-aace-bc17cbb2f62d",
+      "userName": "Admin",
+      "ip": "::1",
+      "details": "Login successful for admin@siddhivinayak.com",
+      "_id": "5f3fa84a-c7c7-4e49-94af-4a17181ff8fa",
+      "createdAt": "2026-08-05T11:53:37.097Z",
+      "updatedAt": "2026-08-05T11:53:37.097Z"
+    }
+  ]
+}
