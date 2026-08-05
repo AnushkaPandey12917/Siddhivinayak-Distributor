@@ -1,29 +1,35 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-
-const CLIENTS = [
-  "Vetoquinol India Animal Health Pvt. Ltd.",
-  "SMA Solar India Pvt. Ltd.",
-  "Shree Total Solutions",
-  "BVC Group Pvt. Ltd.",
-  "Suyog Industries Estate",
-  "Unique Enterprises",
-  "GE Health India",
-  "Hind Rajasthan Co-op Commercial Premises",
-  "New Satara Co-op Society",
-  "Gangawadi Co-op Society",
-  "Dhaval Colour Chem Pvt. Ltd.",
-  "Navneet Publication Pvt. Ltd.",
-  "Navjivan Distributors Pvt. Ltd.",
-  "Play Health & Fitness Center",
-  "Rambha Tower Co-op Hsg. Society"
-];
+import { getClients } from "@/lib/api-client";
 
 export function ClientsSection() {
+  const [clients, setClients] = useState<string[]>([]);
+
+  useEffect(() => {
+    getClients()
+      .then((res) => {
+        if (res.success && Array.isArray(res.clients)) {
+          setClients(res.clients.map((c: any) => c.name));
+        }
+      })
+      .catch((err) => console.error("Marquee clients fetch error:", err));
+  }, []);
+
+  const displayList = clients.length > 0 ? clients : [
+    "Vetoquinol India Animal Health Pvt. Ltd.",
+    "SMA Solar India Pvt. Ltd.",
+    "Shree Total Solutions",
+    "BVC Group Pvt. Ltd.",
+    "Suyog Industries Estate",
+    "GE Health India",
+    "Navneet Publication Pvt. Ltd."
+  ];
+
   return (
     <section className="py-24 bg-white dark:bg-slate-950 overflow-hidden relative">
       <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02] dark:opacity-[0.04]" />
@@ -48,7 +54,7 @@ export function ClientsSection() {
 
         {/* Marquee Track */}
         <div className="flex animate-marquee group-hover:[animation-play-state:paused]">
-          {[...CLIENTS, ...CLIENTS, ...CLIENTS].map((client, idx) => (
+          {[...displayList, ...displayList, ...displayList].map((client, idx) => (
             <div
               key={idx}
               className="flex items-center justify-center mx-8 md:mx-12 min-w-max transition-all duration-300 filter grayscale opacity-40 hover:grayscale-0 hover:opacity-100 hover:scale-110 cursor-pointer"

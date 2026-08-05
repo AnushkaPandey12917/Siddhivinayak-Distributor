@@ -15,7 +15,7 @@ const navLinks = [
 const legalLinks = [
   { name: "Privacy Policy", href: "#" },
   { name: "Terms of Service", href: "#" },
-  { name: "Cookie Policy", href: "#" },
+  { name: "Admin Portal", href: "/admin/login" },
 ];
 
 const socialLinks = [

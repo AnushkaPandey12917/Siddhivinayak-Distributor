@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Star, Quote, MessageSquareQuote } from "lucide-react";
 import {
@@ -10,43 +11,40 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
-import { useRef } from "react";
-
-const TESTIMONIALS = [
-  {
-    name: "Rajesh Kumar",
-    company: "Taj Hotels Group",
-    content: "Siddhivinayak Distributors has been our primary supplier for the last 5 years. Their quality of housekeeping materials is unmatched, and their delivery is always on time.",
-    rating: 5,
-    avatar: "R",
-  },
-  {
-    name: "Priya Sharma",
-    company: "Apollo Hospitals",
-    content: "In the healthcare sector, hygiene is non-negotiable. We trust their premium cleaning chemicals and PPE kits implicitly. Exceptional service and top-tier products.",
-    rating: 5,
-    avatar: "P",
-  },
-  {
-    name: "Amit Patel",
-    company: "Reliance Corporate Park",
-    content: "Managing a huge facility requires reliable partners. The machinery and bulk supplies we get from them are highly durable and cost-effective. Highly recommended.",
-    rating: 5,
-    avatar: "A",
-  },
-  {
-    name: "Sneha Desai",
-    company: "TechPark Solutions",
-    content: "Their eco-friendly range of products has helped us achieve our sustainability goals. The team is very responsive and always ready to help with our ad-hoc requirements.",
-    rating: 5,
-    avatar: "S",
-  },
-];
+import { getTestimonials } from "@/lib/api-client";
 
 export function TestimonialsSection() {
-  const plugin = useRef(
+  const [testimonials, setTestimonials] = useState<any[]>([]);
+  const [autoplayPlugin] = useState(() =>
     Autoplay({ delay: 5000, stopOnInteraction: true })
   );
+
+  useEffect(() => {
+    getTestimonials()
+      .then((res) => {
+        if (res.success && Array.isArray(res.testimonials)) {
+          setTestimonials(res.testimonials);
+        }
+      })
+      .catch((err) => console.error("Testimonials fetch error:", err));
+  }, []);
+
+  const displayList = testimonials.length > 0 ? testimonials : [
+    {
+      name: "Rajesh Kumar",
+      company: "Taj Hotels Group",
+      content: "Siddhivinayak Distributors has been our primary supplier for the last 5 years. Their quality of housekeeping materials is unmatched, and their delivery is always on time.",
+      rating: 5,
+      avatar: "R",
+    },
+    {
+      name: "Priya Sharma",
+      company: "Apollo Hospitals",
+      content: "In the healthcare sector, hygiene is non-negotiable. We trust their premium cleaning chemicals and PPE kits implicitly. Exceptional service and top-tier products.",
+      rating: 5,
+      avatar: "P",
+    },
+  ];
 
   return (
     <section className="py-32 bg-slate-900 dark:bg-slate-950 relative overflow-hidden text-white">
@@ -97,7 +95,7 @@ export function TestimonialsSection() {
           transition={{ duration: 0.8, delay: 0.3 }}
         >
           <Carousel
-            plugins={[plugin.current]}
+            plugins={[autoplayPlugin]}
             className="w-full max-w-6xl mx-auto"
             opts={{
               align: "start",
@@ -105,13 +103,13 @@ export function TestimonialsSection() {
             }}
           >
             <CarouselContent className="-ml-4 md:-ml-6">
-              {TESTIMONIALS.map((testimonial, index) => (
-                <CarouselItem key={index} className="pl-4 md:pl-6 md:basis-1/2 lg:basis-1/3">
+              {displayList.map((testimonial, index) => (
+                <CarouselItem key={testimonial._id || index} className="pl-4 md:pl-6 md:basis-1/2 lg:basis-1/3">
                   <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl h-full flex flex-col relative overflow-hidden group hover:bg-white/10 transition-colors duration-500">
                     <Quote className="absolute top-6 right-6 w-12 h-12 text-white/5 transform -rotate-12 group-hover:scale-110 transition-transform duration-500" />
                     
                     <div className="flex gap-1 mb-6 text-accent">
-                      {[...Array(testimonial.rating)].map((_, i) => (
+                      {[...Array(testimonial.rating || 5)].map((_, i) => (
                         <Star key={i} size={16} className="fill-current" />
                       ))}
                     </div>
@@ -122,7 +120,7 @@ export function TestimonialsSection() {
                     
                     <div className="flex items-center gap-4 mt-auto">
                       <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-accent flex items-center justify-center text-white font-bold text-xl shadow-lg border border-white/20">
-                        {testimonial.avatar}
+                        {testimonial.avatar || testimonial.name.charAt(0)}
                       </div>
                       <div>
                         <h4 className="font-bold text-white tracking-wide">{testimonial.name}</h4>

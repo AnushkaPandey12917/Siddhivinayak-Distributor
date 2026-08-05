@@ -1,34 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Users, MapPin } from "lucide-react";
-
-const ALL_CLIENTS = [
-  { name: "Vetoquinol India Animal Health Pvt Ltd", location: "Hiranandani" },
-  { name: "SMA Solar India Pvt Ltd", location: "Hiranandani" },
-  { name: "Shree Total Solutions", location: "Vikhroli" },
-  { name: "BVC Group Pvt Ltd", location: "Andheri" },
-  { name: "Suyog Industries Estate", location: "Vikhroli (W)" },
-  { name: "Unique Enterprises", location: "Vikhroli (W)" },
-  { name: "GE Health India", location: "Vikhroli" },
-  { name: "Hind Rajasthan Co-op Commercial Premises", location: "Dadar (E)" },
-  { name: "New Satara Co-op Society", location: "Ghatkopar (W)" },
-  { name: "Gangawadi Co-op Society", location: "Ghatkopar (W)" },
-  { name: "Dhaval Colour Chem Pvt Ltd", location: "Andheri (E)" },
-  { name: "Navneet Publication Pvt Ltd", location: "Andheri (E)" },
-  { name: "Navjivan Distributors Pvt Ltd", location: "Andheri (E)" },
-  { name: "Play Health & Fitness Center", location: "Bandra (W)" },
-  { name: "Rambha Tower Co-op Hsg Society", location: "Ghatkopar (W)" }
-];
+import { Search, Users, MapPin, Loader2 } from "lucide-react";
+import { getClients } from "@/lib/api-client";
 
 export default function ClientsPage() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [clients, setClients] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const filteredClients = ALL_CLIENTS.filter(client => 
-    client.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    client.location.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  useEffect(() => {
+    setLoading(true);
+    getClients(searchQuery ? { search: searchQuery } : {})
+      .then((res) => {
+        if (res.success && Array.isArray(res.clients)) {
+          setClients(res.clients);
+        }
+      })
+      .catch((err) => console.error("Clients API fetch error:", err))
+      .finally(() => setLoading(false));
+  }, [searchQuery]);
 
   return (
     <div className="pt-24 pb-16 min-h-screen bg-white dark:bg-slate-950 relative overflow-hidden">
@@ -73,34 +65,41 @@ export default function ClientsPage() {
           </motion.div>
         </div>
 
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filteredClients.map((client, idx) => (
-              <motion.div
-                key={client.name}
-                layout
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                transition={{ duration: 0.4, delay: (idx % 10) * 0.05 }}
-                className="group flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-slate-900/40 rounded-3xl border border-slate-100 dark:border-slate-800/60 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl hover:border-slate-200 dark:hover:border-slate-700 transition-all duration-300 cursor-pointer"
-              >
-                <div className="w-16 h-16 rounded-full bg-slate-200 dark:bg-slate-800 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-sm">
-                  <span className="text-xl font-bold text-slate-500 dark:text-slate-400">{client.name.charAt(0)}</span>
-                </div>
-                <h3 className="text-center font-semibold text-slate-800 dark:text-slate-200 group-hover:text-primary dark:group-hover:text-white transition-colors line-clamp-2 mb-3 h-12 flex items-center">
-                  {client.name}
-                </h3>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400 group-hover:border-primary/30 group-hover:bg-primary/5 transition-colors">
-                  <MapPin size={12} className="text-primary" />
-                  {client.location}
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        {loading ? (
+          <div className="flex flex-col items-center justify-center py-20">
+            <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
+            <p className="text-slate-500 text-sm">Loading enterprise partners from database...</p>
+          </div>
+        ) : (
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <AnimatePresence mode="popLayout">
+              {clients.map((client, idx) => (
+                <motion.div
+                  key={client._id || client.name}
+                  layout
+                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                  transition={{ duration: 0.4, delay: (idx % 10) * 0.05 }}
+                  className="group flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-slate-900/40 rounded-3xl border border-slate-100 dark:border-slate-800/60 hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl hover:border-slate-200 dark:hover:border-slate-700 transition-all duration-300 cursor-pointer"
+                >
+                  <div className="w-16 h-16 rounded-full bg-slate-200 dark:bg-slate-800 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-sm">
+                    <span className="text-xl font-bold text-slate-500 dark:text-slate-400">{client.name.charAt(0)}</span>
+                  </div>
+                  <h3 className="text-center font-semibold text-slate-800 dark:text-slate-200 group-hover:text-primary dark:group-hover:text-white transition-colors line-clamp-2 mb-3 h-12 flex items-center">
+                    {client.name}
+                  </h3>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400 group-hover:border-primary/30 group-hover:bg-primary/5 transition-colors">
+                    <MapPin size={12} className="text-primary" />
+                    {client.location}
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
 
-        {filteredClients.length === 0 && (
+        {!loading && clients.length === 0 && (
           <motion.div 
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 

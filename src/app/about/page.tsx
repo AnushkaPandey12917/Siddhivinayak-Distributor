@@ -1,24 +1,33 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, User, MapPin, Phone, Mail, Award, Clock, Shield } from "lucide-react";
-
-const COMPANY_INFO = {
-  name: "Siddhivinayak Distributors",
-  established: "September 2010",
-  type: "Proprietor Firm",
-  description: "Supplier of Housekeeping Cleaning Materials for Residential & Commercial Premises.",
-  leadership: [
-    { name: "Mrs. Pushpa D. More", role: "Proprietor" },
-    { name: "Mr. Dyaneshwar More", role: "Management" }
-  ],
-  experience: "5+ Years",
-  address: "Shree Laxmi Stores, Ganesh Chowk, Golibar Cross Road, Altaf Nagar, Ghatkopar (West), Mumbai – 400086",
-  phones: ["+91 98337 54551", "+91 98213 66797"],
-  email: "siddhivinayak77d@gmail.com"
-};
+import { Sparkles, User, Award, Clock, Shield } from "lucide-react";
+import { getCompanyProfile } from "@/lib/api-client";
 
 export default function AboutPage() {
+  const [profile, setProfile] = useState<any>({
+    name: "Siddhivinayak Distributors",
+    established: "September 2010",
+    type: "Proprietor Firm",
+    description: "Supplier of Housekeeping Cleaning Materials for Residential & Commercial Premises.",
+    leadership: [
+      { name: "Mrs. Pushpa D. More", role: "Proprietor" },
+      { name: "Mr. Dyaneshwar More", role: "Management" }
+    ],
+    experience: "5+ Years",
+  });
+
+  useEffect(() => {
+    getCompanyProfile()
+      .then((res) => {
+        if (res.success && res.profile) {
+          setProfile(res.profile);
+        }
+      })
+      .catch((err) => console.error("About profile error:", err));
+  }, []);
+
   return (
     <div className="pt-24 min-h-screen bg-slate-50 dark:bg-slate-950 overflow-hidden">
       
@@ -40,7 +49,7 @@ export default function AboutPage() {
             transition={{ delay: 0.1 }}
             className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white tracking-tight mb-6"
           >
-            About <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">SIDDHIVINAYAK DISTRIBUTORS</span>
+            About <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">{profile.name.toUpperCase()}</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -48,7 +57,7 @@ export default function AboutPage() {
             transition={{ delay: 0.2 }}
             className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto font-light leading-relaxed"
           >
-            Established in {COMPANY_INFO.established} as a {COMPANY_INFO.type}, we are a {COMPANY_INFO.description}
+            Established in {profile.established} as a {profile.type}, we are a {profile.description}
           </motion.p>
         </div>
       </section>
@@ -76,7 +85,7 @@ export default function AboutPage() {
               className="text-center"
             >
               <div className="flex justify-center mb-4"><User className="w-8 h-8 text-accent" /></div>
-              <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{COMPANY_INFO.experience}</div>
+              <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{profile.experience}</div>
               <div className="text-sm font-medium text-slate-500 uppercase tracking-widest">Management Exp.</div>
             </motion.div>
             <motion.div 
@@ -113,7 +122,7 @@ export default function AboutPage() {
             <p className="text-slate-500 max-w-2xl mx-auto">The visionaries driving our commitment to excellence.</p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-            {COMPANY_INFO.leadership.map((leader, idx) => (
+            {profile.leadership && profile.leadership.map((leader: any, idx: number) => (
               <motion.div 
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}

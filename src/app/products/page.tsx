@@ -1,41 +1,54 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Package, ChevronRight } from "lucide-react";
+import { Search, Package, ChevronRight, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const CATEGORIES = [
-  "All",
-  "Housekeeping Chemicals",
-  "Cleaning Equipment",
-  "Paper Products",
-  "Hand Wash",
-  "Garbage Bags",
-  "Machinery",
-  "PPE"
-];
-
-// Placeholder data - to be updated with PDF data
-const PRODUCTS = [
-  { id: 1, name: "Premium Floor Cleaner", category: "Housekeeping Chemicals", price: "Bulk Only", image: "✨" },
-  { id: 2, name: "Microfiber Mop Pro", category: "Cleaning Equipment", price: "Ask for Quote", image: "🧹" },
-  { id: 3, name: "Industrial Vacuum C200", category: "Machinery", price: "Bulk Only", image: "🔌" },
-  { id: 4, name: "Heavy Duty Hand Wash", category: "Hand Wash", price: "Ask for Quote", image: "🧼" },
-  { id: 5, name: "Nitrile Gloves Pack", category: "PPE", price: "Bulk Only", image: "🧤" },
-  { id: 6, name: "Glass Cleaning Kit", category: "Cleaning Equipment", price: "Ask for Quote", image: "🪟" },
-  { id: 7, name: "Multi-fold Paper Towels", category: "Paper Products", price: "Bulk Only", image: "🧻" },
-];
+import { getProducts, getCategories } from "@/lib/api-client";
+import { EnquiryModal } from "@/components/ui/enquiry-modal";
 
 export default function ProductsPage() {
+  const [categories, setCategories] = useState<string[]>(["All"]);
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [products, setProducts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const filteredProducts = PRODUCTS.filter((product) => {
-    const matchesCategory = activeCategory === "All" || product.category === activeCategory;
-    const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  // Fetch Categories
+  useEffect(() => {
+    getCategories()
+      .then((res) => {
+        if (res.success && Array.isArray(res.categories)) {
+          const catNames = res.categories.map((c: any) => c.name);
+          setCategories(["All", ...catNames]);
+        }
+      })
+      .catch((err) => console.error("Categories fetch error:", err));
+  }, []);
+
+  // Fetch Products with category & search filters
+  useEffect(() => {
+    setLoading(true);
+    const params: Record<string, string> = {};
+    if (activeCategory !== "All") params.category = activeCategory;
+    if (searchQuery) params.search = searchQuery;
+
+    getProducts(params)
+      .then((res) => {
+        if (res.success && Array.isArray(res.products)) {
+          setProducts(res.products);
+        }
+      })
+      .catch((err) => console.error("Products fetch error:", err))
+      .finally(() => setLoading(false));
+  }, [activeCategory, searchQuery]);
+
+  const handleOpenModal = (product: any) => {
+    setSelectedProduct(product);
+    setIsModalOpen(true);
+  };
 
   return (
     <div className="pt-24 pb-16 min-h-screen bg-slate-50 dark:bg-slate-950">
@@ -87,7 +100,7 @@ export default function ProductsPage() {
           transition={{ delay: 0.3 }}
           className="flex flex-wrap gap-3 mb-12"
         >
-          {CATEGORIES.map((category) => (
+          {categories.map((category) => (
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
@@ -102,53 +115,78 @@ export default function ProductsPage() {
           ))}
         </motion.div>
 
-        {/* Product Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-          <AnimatePresence mode="popLayout">
-            {filteredProducts.map((product, idx) => (
-              <motion.div
-                key={product.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="group relative bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                <div className="relative h-56 mb-6 rounded-2xl bg-slate-100 dark:bg-slate-900/50 flex items-center justify-center overflow-hidden border border-slate-200/50 dark:border-slate-700/50">
-                  <motion.div className="text-7xl group-hover:scale-125 transition-transform duration-700 ease-out">
-                    {product.image}
-                  </motion.div>
-                  <div className="absolute inset-0 bg-primary/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </div>
+        {/* Loading State */}
+        {loading ? (
+          <div className="flex flex-col items-center justify-center py-20">
+            <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
+            <p className="text-slate-500 text-sm">Fetching products catalogue from database...</p>
+          </div>
+        ) : (
+          /* Product Grid */
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <AnimatePresence mode="popLayout">
+              {products.map((product, idx) => (
+                <motion.div
+                  key={product._id || product.id || idx}
+                  layout
+                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
+                  className="group relative bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col justify-between"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  
+                  <div>
+                    <div className="relative h-56 mb-6 rounded-2xl bg-slate-100 dark:bg-slate-900/50 flex items-center justify-center overflow-hidden border border-slate-200/50 dark:border-slate-700/50">
+                      {product.images && product.images.length > 0 ? (
+                        <img
+                          src={product.images[0].url.startsWith('/') ? `http://localhost:5000${product.images[0].url}` : product.images[0].url}
+                          alt={product.name}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        />
+                      ) : (
+                        <motion.div className="text-7xl group-hover:scale-125 transition-transform duration-700 ease-out">
+                          {product.icon || "✨"}
+                        </motion.div>
+                      )}
+                      <div className="absolute inset-0 bg-primary/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    </div>
 
-                <div className="relative z-10">
-                  <div className="text-xs font-bold text-accent uppercase tracking-wider mb-2">
-                    {product.category}
+                    <div className="relative z-10">
+                      <div className="text-xs font-bold text-accent uppercase tracking-wider mb-2">
+                        {product.category}
+                      </div>
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 line-clamp-2">
+                        {product.name}
+                      </h3>
+                      {product.description && (
+                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-4">
+                          {product.description}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 line-clamp-2">
-                    {product.name}
-                  </h3>
-                  <div className="flex items-center justify-between mt-6">
-                    <span className="text-slate-500 dark:text-slate-400 font-medium text-sm">
-                      {product.price}
+
+                  <div className="relative z-10 flex items-center justify-between mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/50">
+                    <span className="text-slate-500 dark:text-slate-400 font-semibold text-xs uppercase tracking-wider">
+                      {product.distributorPrice || product.availability || "Bulk Only"}
                     </span>
                     <Button 
+                      onClick={() => handleOpenModal(product)}
                       variant="ghost" 
-                      className="rounded-full bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white hover:bg-primary hover:text-white dark:hover:bg-accent dark:hover:text-slate-900 transition-all"
+                      className="rounded-full bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white hover:bg-primary hover:text-white dark:hover:bg-accent dark:hover:text-slate-900 transition-all text-xs font-semibold"
                     >
-                      Details <ChevronRight className="ml-1 w-4 h-4" />
+                      Enquire <ChevronRight className="ml-1 w-3 h-3" />
                     </Button>
                   </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
         
-        {filteredProducts.length === 0 && (
+        {!loading && products.length === 0 && (
           <motion.div 
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
@@ -161,6 +199,13 @@ export default function ProductsPage() {
             <p className="text-slate-500 dark:text-slate-400">Try adjusting your search or category filter.</p>
           </motion.div>
         )}
+
+        {/* Quick Enquiry Modal */}
+        <EnquiryModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          product={selectedProduct}
+        />
       </div>
     </div>
   );
