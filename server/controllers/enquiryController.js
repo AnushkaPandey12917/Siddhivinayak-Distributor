@@ -28,6 +28,11 @@ exports.createEnquiry = async (req, res, next) => {
         subject: `Enquiry Received - ${enquiryNumber} | Siddhivinayak Distributors`,
         html: `<h3>Thank you for reaching out, ${name}!</h3><p>Ref: <strong>${enquiryNumber}</strong></p><p>We will contact you shortly.</p>`,
       });
+      await sendEmail({
+        to: process.env.ADMIN_NOTIFICATION_EMAIL || 'siddhivinayak77d@gmail.com',
+        subject: `🔥 New Customer Enquiry Received [${enquiryNumber}]`,
+        html: `<h2>New Enquiry Submitted</h2><p><strong>Ref No:</strong> ${enquiryNumber}</p><p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Phone:</strong> ${phone}</p><p><strong>Message:</strong> ${message}</p>`,
+      });
     } catch (_) {}
 
     res.status(201).json({

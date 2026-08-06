@@ -1,0 +1,2 @@
+# This file ensures the data directory is tracked by Git.
+# The actual JSON data files (*.json) are generated at server startup via the seeder.
